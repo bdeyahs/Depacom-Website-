@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 20% 94%;
+    --foreground: 0 0% 10%;
+    --card: 30 20% 94%;
+    --card-foreground: 0 0% 10%;
+    --popover: 30 20% 94%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 30 78% 43%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 25 16% 88%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 25 16% 88%;
+    --muted-foreground: 0 0% 29%;
+    --accent: 30 78% 43%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 25 16% 82%;
+    --input: 25 16% 82%;
+    --ring: 30 78% 43%;
+    --radius: 0.25rem;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F5F0EB;
+    color: #4A4A4A;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    color: #1A1A1A;
+  }
+}
+
+@layer components {
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #C17817;
+  }
+
+  .nav-link {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #1A1A1A;
+    transition: color 0.3s ease;
+  }
+
+  .nav-link:hover {
+    color: #C17817;
+  }
+}
+
+@layer utilities {
+  .text-shadow-hero {
+    text-shadow: 0 2px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .gradient-overlay {
+    background: linear-gradient(transparent, rgba(26, 26, 26, 0.5));
+  }
+}
+
+@keyframes pulse-scroll {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-scroll {
+  animation: pulse-scroll 2s ease-in-out infinite;
+}
+
+/* Smooth scrolling via Lenis */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
